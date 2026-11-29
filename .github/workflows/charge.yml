@@ -1,0 +1,33 @@
+name: Smart charging
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: charging
+  cancel-in-progress: false
+
+jobs:
+  set-limit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python main.py once
+        env:
+          EASEE_USER: ${{ secrets.EASEE_USER }}
+          EASEE_PASSWORD: ${{ secrets.EASEE_PASSWORD }}
+          EASEE_CHARGER_ID: ${{ secrets.EASEE_CHARGER_ID }}
+          PHASES: "1"
+          VOLTAGE: "230"
+          MAX_AMPS: "23"
+          MAX_HOUSE_KW: "10"
+          BASE_LOAD_KW: "3"
+          FORCE_UNTIL: ${{ vars.FORCE_UNTIL }}

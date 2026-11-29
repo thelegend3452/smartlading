@@ -4,6 +4,7 @@ import math
 import signal
 import sys
 import time
+import os
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -25,6 +26,17 @@ def kw_to_amps(kw: float) -> float:
 
 
 def forced(now: datetime) -> bool:
+    env = os.getenv("FORCE_UNTIL")
+    if env:
+        try:
+            until = datetime.fromisoformat(env)
+            if until.tzinfo is None:
+                until = until.replace(tzinfo=TZ)
+            if now < until:
+                return True
+        except ValueError:
+            log.warning("Invalid FORCE_UNTIL: %s", env)
+
     if not FORCE_FILE.exists():
         return False
     if now < datetime.fromisoformat(FORCE_FILE.read_text().strip()):
@@ -32,6 +44,12 @@ def forced(now: datetime) -> bool:
     FORCE_FILE.unlink()
     return False
 
+def once():
+        easee = Easee(c.EASEE_USER, c.EASEE_PASSWORD, c.CHARGER_ID)
+        now = datetime.now(TZ)
+        amps = target_amps(now)
+        easee.set_current(amps, minutes=0)
+        log.info("Set %s A (cheap=%s, forced=%s)", amps, is_cheap(now), forced(now))
 
 def target_amps(now: datetime) -> int:
     if forced(now):
@@ -95,5 +113,7 @@ if __name__ == "__main__":
     elif args[:1] == ["chargers"]:
         e = Easee(c.EASEE_USER, c.EASEE_PASSWORD, c.CHARGER_ID)
         print(json.dumps(e.chargers(), indent=2))
+    elif args[:1] == ["once"]:
+        once()
     else:
         run()
