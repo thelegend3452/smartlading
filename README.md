@@ -110,5 +110,5 @@ Maks effekt:   4,9 kW
 - [ ] Web-dashbord (FastAPI + React): daglig kWh, kostnader, besparelser og effekttopper
 - [ ] Sanntidsmåling av husholdningens forbruk via HAN-leser, for presis styring basert på kapasitetstrinn
 - [ ] «Frist-modus»: «bilen skal være klar kl. 07:30»
-- [ ] Kjøring på Raspberry Pi ved hjelp av `systemd`
+- [ ] Kjøring på Github Actions
 ## License
