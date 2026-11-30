@@ -38,7 +38,7 @@ flowchart LR
     
 ```
 
-Grenseverdien sendes på nytt kun når den endres, eller hvert 30. minutt, for å holde seg godt innenfor Easees begrensninger for antall API-kall (rate limits).
+Grenseverdien sendes på nytt kun når den endres, eller hvert 30. minutt, for å holde seg godt innenfor Easees begrensninger for antall API-kall.
 
 ## Oppsett
 
@@ -112,5 +112,3 @@ Maks effekt:   4,9 kW
 - [ ] «Frist-modus»: «bilen skal være klar kl. 07:30»
 - [ ] Kjøring på Raspberry Pi ved hjelp av `systemd`
 ## License
-
-MIT
