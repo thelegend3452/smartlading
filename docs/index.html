@@ -12,6 +12,7 @@
     --surface-1: #ffffff;
     --text-primary: #191919;
     --text-secondary: #666666;
+    --text-footer: #ffffff;
     --grid: #e7e7e7;
     --band: #f3f3f3;
     --cheap: #257de0;
@@ -28,6 +29,7 @@
       --surface-1: #191919;
       --text-primary: #efefef;
       --text-secondary: #9c9c9c;
+
       --grid: #303030;
       --band: #222222;
       --cheap: #FFCB70;
@@ -100,7 +102,7 @@
   th { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
   tr.flag td:first-child::after { content: " ⚠"; }
   details summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
-  footer { font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
+  footer { font-size: 13px; color: var(--text-footer); margin-top: 8px; }
   .empty { color: var(--text-secondary); padding: 24px 0; text-align: center; }
 </style>
 </head>
@@ -110,7 +112,7 @@
     <header>
       <div>
         <h1> Smartlading</h1>
-        <p class="sub">Easee charging scheduled around Norgespris and Elvia nettleie</p>
+        <p class="sub">Easee smartlading that connects to Norgespris and Elvia to get the cheapest price for your car</p>
       </div>
       <div class="muted" id="updated"></div>
     </header>
@@ -123,7 +125,7 @@
       <div class="card-head">
         <div>
           <h2>Daily charging</h2>
-          <p class="desc">kWh per day, last 60 days. The dashed line marks when Smartlading was switched on.</p>
+          <p class="desc">kWh per day, last 60 days.</p>
         </div>
         <div class="legend">
           <span><i class="sw" style="background:var(--cheap)"></i>Cheap hours</span>
@@ -312,8 +314,7 @@ function render(data) {
   } else {
     st.className = "card status good";
     st.innerHTML = `<div class="icon">✓</div><div><strong>Working as expected</strong>
-      <span class="muted">No weekday charging in expensive hours since ${fmtLong(data.active_since)}
-      (a little just after 06:00 is normal, because GitHub can start the hourly run late).</span></div>`;
+      <span class="muted">No weekday charging in expensive hours since ${fmtLong(data.active_since)}</span></div>`;
   }
 
   const pct = v => v == null ? "–" : nf0.format(v * 100) + " %";
