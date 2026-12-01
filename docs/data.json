@@ -1,0 +1,598 @@
+{
+ "updated": "2026-12-01T12:28+01:00",
+ "active_since": "2026-11-29",
+ "rates": {
+  "energiledd_dag": 46.4,
+  "energiledd_natt": 31.4,
+  "norgespris": 50.0,
+  "paaslag": 0.0
+ },
+ "flag_kwh": 3.0,
+ "days": [
+  {
+   "date": "2026-10-03",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-04",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-05",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-06",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 29.01,
+   "cost": 27.97,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-07",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-08",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-09",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-10",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-11",
+   "workday": false,
+   "active": false,
+   "cheap": 32.0,
+   "dear": 0.0,
+   "cost": 26.05,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-12",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-13",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 4.26,
+   "cost": 4.1,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-14",
+   "workday": true,
+   "active": false,
+   "cheap": 9.39,
+   "dear": 12.81,
+   "cost": 20.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-15",
+   "workday": true,
+   "active": false,
+   "cheap": 28.17,
+   "dear": 2.26,
+   "cost": 25.11,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-16",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-17",
+   "workday": false,
+   "active": false,
+   "cheap": 12.02,
+   "dear": 0.0,
+   "cost": 9.78,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-18",
+   "workday": false,
+   "active": false,
+   "cheap": 32.69,
+   "dear": 0.0,
+   "cost": 26.61,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-19",
+   "workday": true,
+   "active": false,
+   "cheap": 9.4,
+   "dear": 5.3,
+   "cost": 12.76,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-20",
+   "workday": true,
+   "active": false,
+   "cheap": 28.16,
+   "dear": 4.21,
+   "cost": 26.99,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-21",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-22",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-23",
+   "workday": true,
+   "active": false,
+   "cheap": 9.42,
+   "dear": 5.62,
+   "cost": 13.08,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-24",
+   "workday": false,
+   "active": false,
+   "cheap": 31.98,
+   "dear": 0.0,
+   "cost": 26.03,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-25",
+   "workday": false,
+   "active": false,
+   "cheap": 3.73,
+   "dear": 0.0,
+   "cost": 3.04,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-26",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-27",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-28",
+   "workday": true,
+   "active": false,
+   "cheap": 9.28,
+   "dear": 0.0,
+   "cost": 7.56,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-29",
+   "workday": true,
+   "active": false,
+   "cheap": 28.19,
+   "dear": 8.8,
+   "cost": 31.43,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-30",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-10-31",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-01",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-02",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-03",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-04",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-05",
+   "workday": true,
+   "active": false,
+   "cheap": 9.44,
+   "dear": 18.25,
+   "cost": 25.28,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-06",
+   "workday": true,
+   "active": false,
+   "cheap": 6.37,
+   "dear": 0.47,
+   "cost": 5.64,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-07",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-08",
+   "workday": false,
+   "active": false,
+   "cheap": 22.86,
+   "dear": 0.0,
+   "cost": 18.61,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-09",
+   "workday": true,
+   "active": false,
+   "cheap": 24.83,
+   "dear": 8.28,
+   "cost": 28.19,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-10",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 12.35,
+   "cost": 11.9,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-11",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-12",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 21.84,
+   "cost": 21.05,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-13",
+   "workday": true,
+   "active": false,
+   "cheap": 3.06,
+   "dear": 0.0,
+   "cost": 2.49,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-14",
+   "workday": false,
+   "active": false,
+   "cheap": 25.62,
+   "dear": 0.0,
+   "cost": 20.86,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-15",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-16",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-17",
+   "workday": true,
+   "active": false,
+   "cheap": 9.39,
+   "dear": 8.91,
+   "cost": 16.23,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-18",
+   "workday": true,
+   "active": false,
+   "cheap": 12.45,
+   "dear": 0.0,
+   "cost": 10.13,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-19",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-20",
+   "workday": true,
+   "active": false,
+   "cheap": 9.34,
+   "dear": 1.28,
+   "cost": 8.84,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-21",
+   "workday": false,
+   "active": false,
+   "cheap": 24.82,
+   "dear": 0.0,
+   "cost": 20.2,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-22",
+   "workday": false,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-23",
+   "workday": true,
+   "active": false,
+   "cheap": 9.13,
+   "dear": 26.98,
+   "cost": 33.44,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-24",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-25",
+   "workday": true,
+   "active": false,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-26",
+   "workday": true,
+   "active": false,
+   "cheap": 10.55,
+   "dear": 30.11,
+   "cost": 37.61,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-27",
+   "workday": true,
+   "active": false,
+   "cheap": 40.93,
+   "dear": 7.72,
+   "cost": 40.76,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-28",
+   "workday": false,
+   "active": false,
+   "cheap": 20.55,
+   "dear": 0.0,
+   "cost": 16.73,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-11-29",
+   "workday": false,
+   "active": true,
+   "cheap": 19.92,
+   "dear": 0.0,
+   "cost": 16.22,
+   "saved": 2.99
+  },
+  {
+   "date": "2026-11-30",
+   "workday": true,
+   "active": true,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  },
+  {
+   "date": "2026-12-01",
+   "workday": true,
+   "active": true,
+   "cheap": 0.0,
+   "dear": 0.0,
+   "cost": 0.0,
+   "saved": 0.0
+  }
+ ],
+ "after": {
+  "kwh": 19.9,
+  "cheap_kwh": 19.9,
+  "dear_kwh": 0.0,
+  "cheap_share": 1.0,
+  "cost": 16.22,
+  "saved": 2.99,
+  "days": 3
+ },
+ "before": {
+  "kwh": 672.2,
+  "cheap_kwh": 463.8,
+  "dear_kwh": 208.5,
+  "cheap_share": 0.69,
+  "cost": 578.47,
+  "saved": 0.0,
+  "days": 57
+ },
+ "workday_profile": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "flagged": []
+}
