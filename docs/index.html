@@ -7,14 +7,15 @@
 <style>
   .viz-root {
     color-scheme: light;
-    --page: #f9f9f9;
+    --page: #9ec8f1;
+    --page-2: #1E3A8A;
     --surface-1: #ffffff;
     --text-primary: #191919;
     --text-secondary: #666666;
     --grid: #e7e7e7;
     --band: #f3f3f3;
     --cheap: #257de0;
-    --dear: #f47230;
+    --dear: #FFCB70;
     --good: #0aac23;
     --warning: #fbb315;
     --good-text: #006c10;
@@ -23,21 +24,21 @@
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
       color-scheme: dark;
-      --page: #0b0b0b;
+      --page: #19548f;
       --surface-1: #191919;
       --text-primary: #efefef;
       --text-secondary: #9c9c9c;
       --grid: #303030;
       --band: #222222;
-      --cheap: #338ced;
-      --dear: #e76624;
+      --cheap: #FFCB70;
+      --dear: #5294D4;
       --good-text: #0aac23;
       --border: #2a2a2a;
     }
   }
   :root[data-theme="dark"] .viz-root {
     color-scheme: dark;
-    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --page: #80b8ef; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
     --grid: #303030; --band: #222222; --cheap: #338ced; --dear: #e76624; --good-text: #0aac23; --border: #2a2a2a;
   }
 
@@ -45,7 +46,8 @@
   body { margin: 0; }
   .viz-root {
     min-height: 100vh;
-    background: var(--page);
+    background: linear-gradient(135deg, var(--page), var(--page-2));
+
     color: var(--text-primary);
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     padding: 32px 20px 48px;
@@ -107,7 +109,7 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>⚡ Smartlading</h1>
+        <h1> Smartlading</h1>
         <p class="sub">Easee charging scheduled around Norgespris and Elvia nettleie</p>
       </div>
       <div class="muted" id="updated"></div>
