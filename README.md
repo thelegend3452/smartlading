@@ -112,3 +112,4 @@ Maks effekt:   4,9 kW
 - [ ] «Frist-modus»: «bilen skal være klar kl. 07:30»
 - [ ] Kjøring på Github Actions
 ## License
+MIT – se [`LICENSE`](LICENSE).
