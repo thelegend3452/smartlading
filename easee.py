@@ -1,5 +1,6 @@
 import time
 import requests
+from datetime import datetime, timezone
 
 API = "https://api.easee.com/api"
 STATE = "https://api.easee.com/state"
@@ -13,6 +14,8 @@ OBS = {
     "dynamicChargerCurrent": 48,
 }
 
+def _utc(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ")
 
 class Easee:
     def __init__(self, user: str, password: str, charger_id: str):
@@ -66,3 +69,10 @@ class Easee:
                           json={"amps": amps, "minutes": minutes},
                           headers=self._headers(), timeout=15)
         r.raise_for_status()
+
+    def hourly_energy(self, start: datetime, end: datetime) -> list[dict]:
+        r = requests.get(f"{API}/chargers/lifetime-energy/{self.charger_id}/hourly",
+                         params={"from": _utc(start), "to": _utc(end), "tz": "Europe/Oslo"},
+                         headers=self._headers(), timeout=30)
+        r.raise_for_status()
+        return r.json()

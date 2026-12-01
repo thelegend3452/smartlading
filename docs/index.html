@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smartlading – charging dashboard</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e7e7e7;
+    --band: #f3f3f3;
+    --cheap: #257de0;
+    --dear: #f47230;
+    --good: #0aac23;
+    --warning: #fbb315;
+    --good-text: #006c10;
+    --border: #e7e7e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface-1: #191919;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #303030;
+      --band: #222222;
+      --cheap: #338ced;
+      --dear: #e76624;
+      --good-text: #0aac23;
+      --border: #2a2a2a;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --band: #222222; --cheap: #338ced; --dear: #e76624; --good-text: #0aac23; --border: #2a2a2a;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--text-primary);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 32px 20px 48px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 20px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
+  .sub, .muted { color: var(--text-secondary); }
+  .sub { margin: 4px 0 0; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0; }
+  .card .desc { margin: 2px 0 12px; font-size: 13px; color: var(--text-secondary); }
+
+  .status { display: flex; gap: 12px; align-items: flex-start; }
+  .status .icon { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
+  .status.good .icon { background: var(--good); }
+  .status.warn .icon { background: var(--warning); color: #0b0b0b; }
+  .status strong { display: block; font-size: 16px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .kpi { margin: 0; }
+  .kpi .label { font-size: 13px; color: var(--text-secondary); }
+  .kpi .value { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi .value small { font-size: 15px; font-weight: 500; color: var(--text-secondary); margin-left: 3px; }
+  .kpi .note { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: flex-start; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); padding-top: 2px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .chart { position: relative; width: 100%; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart .col:hover .seg { opacity: 0.8; }
+
+  .tip {
+    position: absolute; pointer-events: none; z-index: 5; min-width: 170px;
+    background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12); font-size: 13px; display: none;
+  }
+  .tip .t { font-weight: 600; margin-bottom: 4px; }
+  .tip .r { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+  .tip .r span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 500; color: var(--text-secondary); font-size: 13px; }
+  tr.flag td:first-child::after { content: " ⚠"; }
+  details summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
+  footer { font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
+  .empty { color: var(--text-secondary); padding: 24px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>⚡ Smartlading</h1>
+        <p class="sub">Easee charging scheduled around Norgespris and Elvia nettleie</p>
+      </div>
+      <div class="muted" id="updated"></div>
+    </header>
+
+    <div class="card status" id="status"></div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Daily charging</h2>
+          <p class="desc">kWh per day, last 60 days. The dashed line marks when Smartlading was switched on.</p>
+        </div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--cheap)"></i>Cheap hours</span>
+          <span><i class="sw" style="background:var(--dear)"></i>Expensive hours</span>
+        </div>
+      </div>
+      <div class="chart" id="daily"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Weekday charging by hour</h2>
+          <p class="desc">Average kWh per weekday since Smartlading started. Bars should only appear outside the shaded 06–22 band.</p>
+        </div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--cheap)"></i>Cheap hours</span>
+          <span><i class="sw" style="background:var(--dear)"></i>Expensive hours</span>
+        </div>
+      </div>
+      <div class="chart" id="profile"></div>
+    </section>
+
+    <section class="card">
+      <details id="tableWrap">
+        <summary>Table view: last 14 days</summary>
+        <div id="table" style="margin-top:12px"></div>
+      </details>
+    </section>
+
+    <footer id="footer"></footer>
+  </div>
+  <div class="tip" id="tip"></div>
+</div>
+
+<script>
+const SVGNS = "http://www.w3.org/2000/svg";
+const nf1 = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const nf0 = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
+const nf2 = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const fmtDay = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const fmtLong = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+function topRounded(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h);
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+
+function niceScale(v) {
+  const rough = Math.max(v, 0.1) / 4;
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  const step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(s => s >= rough);
+  return { max: step * Math.ceil(Math.max(v, 0.1) / step), step };
+}
+const tick = (v, step) => step < 1 ? nf1.format(v) : nf0.format(v);
+
+const tip = document.getElementById("tip");
+const root = document.querySelector(".viz-root");
+function showTip(evt, html) {
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  const rr = root.getBoundingClientRect();
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = evt.clientX - rr.left + 14, y = evt.clientY - rr.top - th - 10;
+  if (evt.clientX + tw + 24 > window.innerWidth) x = evt.clientX - rr.left - tw - 14;
+  if (y < window.scrollY - rr.top + 4) y = evt.clientY - rr.top + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => (tip.style.display = "none");
+const row = (color, label, value) =>
+  `<div class="r"><span>${color ? `<i class="sw" style="background:var(${color})"></i>` : ""}${label}</span><span>${value}</span></div>`;
+
+function drawDaily(container, data) {
+  container.innerHTML = "";
+  const days = data.days;
+  const W = container.clientWidth, H = 240;
+  const m = { t: 12, r: 8, b: 26, l: 36 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img",
+    "aria-label": "Stacked bar chart of daily kWh charged in cheap and expensive hours" }, container);
+
+  const { max, step: tstep } = niceScale(Math.max(...days.map(d => d.cheap + d.dear), 1));
+  const y = v => m.t + ih - (v / max) * ih;
+  for (let v = 0; v <= max + 1e-9; v += tstep) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = tick(v, tstep);
+  }
+
+  const step = iw / days.length;
+  const bw = Math.max(2, Math.min(18, step - 2));
+  const gap = 2;
+
+  days.forEach((d, i) => {
+    const cx = m.l + i * step + step / 2, x = cx - bw / 2;
+    const g = el("g", { class: "col" }, svg);
+    if (d.cheap > 0) {
+      const h = ih * d.cheap / max;
+      if (d.dear > 0) el("rect", { class: "seg", x, y: y(d.cheap), width: bw, height: h, fill: "var(--cheap)" }, g);
+      else el("path", { class: "seg", d: topRounded(x, y(d.cheap), bw, h, 4), fill: "var(--cheap)" }, g);
+    }
+    if (d.dear > 0) {
+      const base = d.cheap > 0 ? y(d.cheap) - gap : y(0);
+      const h = Math.max(1, ih * d.dear / max - (d.cheap > 0 ? gap : 0));
+      el("path", { class: "seg", d: topRounded(x, base - h, bw, h, 4), fill: "var(--dear)" }, g);
+    }
+    const hit = el("rect", { class: "hit", x: m.l + i * step, y: m.t, width: step, height: ih }, g);
+    hit.addEventListener("mousemove", e => showTip(e,
+      `<div class="t">${fmtLong(d.date)}${d.workday ? "" : " · weekend/holiday"}</div>` +
+      row("--cheap", "Cheap", nf1.format(d.cheap) + " kWh") +
+      row("--dear", "Expensive", nf1.format(d.dear) + " kWh") +
+      row(null, "Cost", nf2.format(d.cost) + " kr") +
+      (d.active ? row(null, "Saved", nf2.format(d.saved) + " kr") : "")));
+    hit.addEventListener("mouseleave", hideTip);
+
+    const showLabel = i === 0 || i === days.length - 1 || new Date(d.date).getDay() === 1 && i > 2 && i < days.length - 3;
+    if (showLabel && (iw > 500 || i % 14 === 0 || i === days.length - 1))
+      el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg).textContent = fmtDay(d.date);
+  });
+
+  const ai = days.findIndex(d => d.active);
+  if (ai > 0) {
+    const ax = m.l + ai * step;
+    el("line", { x1: ax, x2: ax, y1: m.t, y2: m.t + ih, stroke: "var(--text-secondary)", "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+    el("text", { x: ax - 6, y: m.t + 10, "text-anchor": "end" }, svg).textContent = "Smartlading on";
+  }
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1 }, svg);
+}
+
+function drawProfile(container, data) {
+  container.innerHTML = "";
+  const prof = data.workday_profile;
+  if (!prof.some(v => v > 0)) {
+    container.innerHTML = `<div class="empty">No weekday charging recorded since Smartlading started yet.</div>`;
+    return;
+  }
+  const W = container.clientWidth, H = 200;
+  const m = { t: 22, r: 8, b: 26, l: 36 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img",
+    "aria-label": "Bar chart of average weekday kWh by hour of day" }, container);
+  const { max, step: tstep } = niceScale(Math.max(...prof));
+  const y = v => m.t + ih - (v / max) * ih;
+  const step = iw / 24;
+
+  el("rect", { x: m.l + 6 * step, y: m.t, width: 16 * step, height: ih, fill: "var(--band)" }, svg);
+  el("text", { x: m.l + 14 * step, y: m.t - 8, "text-anchor": "middle" }, svg).textContent = "Expensive on weekdays (06–22)";
+
+  for (let v = 0; v <= max + 1e-9; v += tstep) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = tick(v, tstep);
+  }
+  const bw = Math.max(3, Math.min(22, step - 4));
+  prof.forEach((v, h) => {
+    const cheap = h >= 22 || h < 6;
+    const cx = m.l + h * step + step / 2;
+    const g = el("g", { class: "col" }, svg);
+    if (v > 0) el("path", { class: "seg", d: topRounded(cx - bw / 2, y(v), bw, ih * v / max, 4), fill: cheap ? "var(--cheap)" : "var(--dear)" }, g);
+    const hit = el("rect", { class: "hit", x: m.l + h * step, y: m.t, width: step, height: ih }, g);
+    hit.addEventListener("mousemove", e => showTip(e,
+      `<div class="t">${String(h).padStart(2, "0")}:00–${String((h + 1) % 24).padStart(2, "0")}:00</div>` +
+      row(cheap ? "--cheap" : "--dear", cheap ? "Cheap hour" : "Expensive hour", nf2.format(v) + " kWh/day")));
+    hit.addEventListener("mouseleave", hideTip);
+    if (h % 3 === 0) el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg).textContent = String(h).padStart(2, "0");
+  });
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1 }, svg);
+}
+
+function render(data) {
+  const a = data.after, b = data.before;
+  document.getElementById("updated").textContent =
+    "Updated " + new Date(data.updated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+  const st = document.getElementById("status");
+  if (data.flagged.length) {
+    st.className = "card status warn";
+    st.innerHTML = `<div class="icon">!</div><div><strong>Check needed: charging in expensive hours</strong>
+      <span class="muted">More than ${data.flag_kwh} kWh was charged during expensive hours on ${data.flagged.map(fmtLong).join(", ")}.
+      Expected only if you used FORCE_UNTIL that day.</span></div>`;
+  } else {
+    st.className = "card status good";
+    st.innerHTML = `<div class="icon">✓</div><div><strong>Working as expected</strong>
+      <span class="muted">No weekday charging in expensive hours since ${fmtLong(data.active_since)}
+      (a little just after 06:00 is normal, because GitHub can start the hourly run late).</span></div>`;
+  }
+
+  const pct = v => v == null ? "–" : nf0.format(v * 100) + " %";
+  const avg = a.kwh ? (a.cost / a.kwh) * 100 : null;
+  const kpis = [
+    ["Saved since start", nf0.format(a.saved), "kr", `on energiledd, over ${a.days} days`],
+    ["Charged since start", nf0.format(a.kwh), "kWh", `${nf1.format(a.dear_kwh)} kWh in expensive hours`],
+    ["Share in cheap hours", pct(a.cheap_share), "", `was ${pct(b.cheap_share)} before Smartlading`],
+    ["Average price", avg == null ? "–" : nf0.format(avg), "øre/kWh", "Norgespris + markup + energiledd"],
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map(([l, v, u, n]) =>
+    `<div class="card kpi"><div class="label">${l}</div><div class="value">${v}<small>${u}</small></div><div class="note">${n}</div></div>`).join("");
+
+  const last = data.days.slice(-14).reverse();
+  document.getElementById("table").innerHTML = `<table>
+    <thead><tr><th>Date</th><th>Cheap kWh</th><th>Expensive kWh</th><th>Cost kr</th><th>Saved kr</th></tr></thead>
+    <tbody>${last.map(d => `<tr class="${data.flagged.includes(d.date) ? "flag" : ""}">
+      <td>${fmtLong(d.date)}</td><td>${nf1.format(d.cheap)}</td><td>${nf1.format(d.dear)}</td>
+      <td>${nf2.format(d.cost)}</td><td>${d.active ? nf2.format(d.saved) : "–"}</td></tr>`).join("")}</tbody></table>`;
+
+  const r = data.rates;
+  document.getElementById("footer").textContent =
+    `Prices used: Norgespris ${r.norgespris} øre, markup ${r.paaslag} øre, energiledd ${r.energiledd_dag} øre day / ${r.energiledd_natt} øre night & weekend (all incl. VAT). ` +
+    `Savings = kWh charged in cheap hours × the day/night energiledd difference.`;
+
+  const draw = () => { drawDaily(document.getElementById("daily"), data); drawProfile(document.getElementById("profile"), data); };
+  draw();
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
+}
+
+fetch("data.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(err => {
+    document.getElementById("status").innerHTML =
+      `<div><strong>No data yet</strong><span class="muted">Couldn't load data.json (${err.message}). Run the "Update dashboard" workflow first.</span></div>`;
+  });
+</script>
+</body>
+</html>

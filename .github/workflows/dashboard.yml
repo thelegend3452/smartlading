@@ -1,0 +1,38 @@
+name: Update dashboard
+
+on:
+  schedule:
+    - cron: "15 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python export.py
+        env:
+          EASEE_USER: ${{ secrets.EASEE_USER }}
+          EASEE_PASSWORD: ${{ secrets.EASEE_PASSWORD }}
+          EASEE_CHARGER_ID: ${{ secrets.EASEE_CHARGER_ID }}
+          ACTIVE_SINCE: "2026-11-29"
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json
+          git diff --staged --quiet || git commit -m "Update dashboard data"
+          git push
