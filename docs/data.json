@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T03:56+01:00",
+ "updated": "2026-12-16T18:57+01:00",
  "active_since": "2026-11-29",
  "rates": {
   "energiledd_dag": 46.4,
@@ -544,19 +544,19 @@
    "date": "2026-12-16",
    "workday": true,
    "active": true,
-   "cheap": 14.56,
+   "cheap": 20.88,
    "dear": 0.0,
-   "cost": 11.85,
-   "saved": 2.18
+   "cost": 16.99,
+   "saved": 3.13
   }
  ],
  "after": {
-  "kwh": 173.5,
-  "cheap_kwh": 167.5,
+  "kwh": 179.8,
+  "cheap_kwh": 173.8,
   "dear_kwh": 6.0,
-  "cheap_share": 0.965,
-  "cost": 142.11,
-  "saved": 25.13,
+  "cheap_share": 0.967,
+  "cost": 147.25,
+  "saved": 26.08,
   "days": 18
  },
  "before": {
@@ -572,8 +572,8 @@
   1.14,
   1.14,
   0.9,
-  0.23,
-  0.0,
+  0.61,
+  0.11,
   0.0,
   0.0,
   0.0,
